@@ -206,7 +206,6 @@ export class Application {
 
   private configureMiddleware(appConfig: AppConfig): void {
     // Siempre en dev/HTTP
-    const isDev = true;
     this.app.set('trust proxy', false);
     this.app.disable('x-powered-by');
 
@@ -266,7 +265,7 @@ export class Application {
     );
 
     // Cinturón y tirantes: elimina cualquier HSTS / upgrade-insecure-requests que se cuele
-    this.app.use((req, res, next) => {
+    this.app.use((_req, res, next) => {
       res.removeHeader('Strict-Transport-Security');
       const csp = res.getHeader('Content-Security-Policy');
       if (typeof csp === 'string') {
